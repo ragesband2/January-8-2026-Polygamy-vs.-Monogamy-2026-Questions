@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy vs. Monogamy: 2026 Questions</title>
+    <style>
+        :root {
+            --primary-color: #4a148c;
+            --secondary-color: #ff6f00;
+            --accent-color: #00bfa5;
+            --text-color: #212121;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .questions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .question-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .question-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+
+        .question-image:hover {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 15px var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .question-text:hover {
+            color: var(--secondary-color);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .choice {
+            padding: 8px 12px;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choice:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .choice-a {
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .choice-b {
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .selected {
+            background-color: rgba(255, 111, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(0, 191, 165, 0.1);
+            border-radius: 5px;
+            font-style: italic;
+            display: none;
+        }
+
+        .show-explanation {
+            display: block;
+        }
+
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .voice-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .male-voice {
+            background-color: #1976d2;
+        }
+
+        .female-voice {
+            background-color: #e91e63;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .questions-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px var(--accent-color);
+            }
+            to {
+                box-shadow: 0 0 20px var(--accent-color), 0 0 30px var(--accent-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Polygamy vs. Monogamy</h1>
+            <div class="subtitle">Mga Katanungan Tungkol sa Relasyon (2026)</div>
+        </header>
+
+        <div class="controls">
+            <button id="reset-btn">I-reset ang Mga Sagot</button>
+            <button id="show-all-btn">Ipakita Lahat ng Paliwanag</button>
+            <button id="hide-all-btn">Itago Lahat ng Paliwanag</button>
+        </div>
+
+        <div class="voice-controls">
+            <button id="male-voice-btn" class="voice-btn male-voice">Lalaki Boses</button>
+            <button id="female-voice-btn" class="voice-btn female-voice">Babae Boses</button>
+        </div>
+
+        <div class="questions-container" id="questions-container">
+            <!-- Questions will be dynamically inserted here -->
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="total-questions">58</div>
+                <div class="stat-label">Kabuuang Mga Katanungan</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="answered-count">0</div>
+                <div class="stat-label">Mga Nasagutan</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="choice-a-count">0</div>
+                <div class="stat-label">Pinili A</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="choice-b-count">0</div>
+                <div class="stat-label">Pinili B</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions data
+        const questions = [
+            {
+                question: "Nakipagbreak siya in the first place. ~ red flag",
+                choices: [
+                    "Nakipagbreak siya sa adultery.",
+                    "Hanap ako concubinage safe ang isla."
+                ],
+                explanation: "Damihin na mga kabit. Kapag taken si ex sila tanga hindi tayo."
+            },
+            {
+                question: "Friends ko sila pero may third party na mga yun. ~ red flag",
+                choices: [
+                    "Wag makipagbreak sa kanila.",
+                    "I-break sila isa-isa."
+                ],
+                explanation: "Kapag ang babae monogamous lahat ibre-break ang loyal polygamy lahat walang harang."
+            },
+            {
+                question: "Kakausapin mo pa yung mga jowas mong taken na sa boyfriends nila. ~ red flag",
+                choices: [
+                    "Oo may forever si tanga.",
+                    "Walang forever wag kausapin."
+                ],
+                explanation: "Lahat focus sila sayo. Kung may iba yan sila tanga kaya damihin natin jowa."
+            },
+            {
+                question: "Gusto mo pakasalan yung the one kahit ayaw nya sa polyamory. ~ red flag",
+                choices: [
+                    "Wag sya magcheat pero may iba.",
+                    "Cheat narin ako pakasalan silang lahat."
+                ],
+                explanation: "Kapag isang kaibigan isang jowa lahat sila makikipagbreak sayo. Pero kung walang break lahat single safe at loyal."
+            },
+            {
+                question: "Ayaw nyang makipagkaibigan ako sa iba kasi selosa sya. ~ red flag",
+                choices: [
+                    "Pansinin mo sya na may third party.",
+                    "Wag pansinin ang selosa jowain mo na sila."
+                ],
+                explanation: "Kung hindi pa huli ang lahat. Jowain mo na sila kung ayaw maagaw isla sila ni adultery."
+            },
+            {
+                question: "Yung mga crushes mo sad to say may boyfriends na mga yun. ~ red flag",
+                choices: [
+                    "Ayoko na sa monogamy.",
+                    "Polygamy law na tayo."
+                ],
+                explanation: "Kapag si the one lahat break. Sila tanga hindi ko mahal 1 is to 1. Mahal ko sila yun. Ang single safe."
+            },
+            {
+                question: "Si ex bumalik kahit ayaw nya sa 1 is to 1. ~ red flag",
+                choices: [
+                    "Break sila isa-isa.",
+                    "Wag i-break ang pagmamay-ari ko na"
+                ],
+                explanation: "Kapag lahat jowa mo na. Sila nayun lahat sila akin."
+            },
+            {
+                question: "Nakipagdate ka sa online monogamous. ~ red flag",
+                choices: [
+                    "Makikipagbreak yan ulit.",
+                    "Damihin mo na polyamory online."
+                ],
+                explanation: "Kung ang monogamous cheater online. Polyamory lahat single walang sabit."
+            },
+            {
+                question: "F2F hindi sya imbitado isa lang pwede. ~ red flag",
+                choices: [
+                    "Isa lang landiin.",
+                    "Lahat lalandiin."
+                ],
+                explanation: "Kung hindi mag-work yung isa damihin mo na lahat."
+            },
+            {
+                question: "Galit siya sa the one. ~ red flag",
+                choices: [
+                    "Wag balikan ang monogamy.",
+                    "Balikan ang polyamory iwan monogamy."
+                ],
+                explanation: "Kung hindi ka mahal ng isa. Maraming nagmamahal sayo sa kasal silang lahat sayo."
+            },
+            {
+                question: "Nabisto akong nambababae. ~ red flag",
+                choices: [
+                    "Hindi ko kasalanan yun.",
+                    "Kasalanan nila yun."
+                ],
+                explanation: "Kung lahat adultery lahatin mo na concubinage para pag nanlalaki sila. Hindi ko na sila mahal. Sa kanila na sorry sa ex na may third party."
+            },
+            {
+                question: "Galit sya sakin ayaw nya na sakin. ~ red flag",
+                choices: [
+                    "Hindi ka mahal ni monogamy.",
+                    "The more the merrier."
+                ],
+                explanation: "Kung lagi sya single. Damihin mo na girlfriends mo."
+            },
+            {
+                question: "Mahal ka nga nya. Hindi kayo break. Pero naging sila ni bff. ~ red flag",
+                choices: [
+                    "Hirap magmove on",
+                    "Sila maghabol wasak sila."
+                ],
+                explanation: "May lamat na e. Dapat ex na yung may iba. Kasi pag adultery kung hindi ako focus nyan. Mahal ko sila. Iwan yung ibang isla para walang cheat."
+            },
+            {
+                question: "Nag-away kayo. Binigay mo lahat sa isa. ~ red flag",
+                choices: [
+                    "Wag kang tanga.",
+                    "Damihin mo na lahat ng shares is caring."
+                ],
+                explanation: "Parang si King Solomon lahat iikutin ko na walang ex vs. bago."
+            },
+            {
+                question: "Ayaw isabatas ang Polygamy Bill dito sa Pilipinas. ~ red flag",
+                choices: [
+                    "Sila tanga 1 is to 1 adultery hell.",
+                    "Isabatas Polygamy law ngayon din."
+                ],
+                explanation: "Kung maiwan ang isa. Maiwan ang lahat. Kung kasalanan ng isa. Kasalanan ng lahat. Kung lahat aking isla lahat walang maiiwan. Walang harang walang kasalanan na hindi nabubunyag."
+            },
+            {
+                question: "Hindi ka ba napapagod damihin ang mga jowa mo. ~ red flag",
+                choices: [
+                    "Broken kasi isa lang.",
+                    "Damihin natin yan. Walang mapapagod. Lahat hindi broken. Lahat ng single loyal na sakin."
+                ],
+                explanation: "Tama sinabi nila ang monogamy ay adultery pero ang polygamy law ay concubinage lahat nakakausap walang harang mahal ko sila basta single safe."
+            },
+            {
+                question: "Ayaw nya balansehin ang 1 is to 1 sa gc conversations. ~ red flag",
+                choices: [
+                    "Kung ayaw edi huwag.",
+                    "Magsorry ka lahat imbitado."
+                ],
+                explanation: "Sila matuto sa pasensya sila mag-ayos kung mahal tayo nyan. Lahat kakausapin kapag isa lang focus. Sya tanga bahala sila."
+            },
+            {
+                question: "May rebound asawa na mga ex wives mo. ~ red flag",
+                choices: [
+                    "Mahal ko si adultery.",
+                    "Mahal ko si polygamy."
+                ],
+                explanation: "Kung nakatali na sa iba ang mga exes mo. Cheat ka narin. Para kapag divorce ulit mga yun. Wag mo na mahalin yan. Break na tayo. Mahal ko sila."
+            },
+            {
+                question: "Sharing is caring. ~ red flag",
+                choices: [
+                    "Ibigay lahat sa isa lang.",
+                    "Wag ibigay lahat 50/50 lang."
+                ],
+                explanation: "Kung may gusto sila sa atin. Sila mag-take ng risk. Kung may umaligid man. Lahat sila isla ko. Ibusted yung ibang harang lahat single. Mahal nila ako."
+            },
+            {
+                question: "Cheat sya. ~ red flag",
+                choices: [
+                    "May harang na e.",
+                    "Cheat narin ako sa kanila."
+                ],
+                explanation: "Damihin mo na jowa mo. Kung may third party involved. Kasalanan nila. Mahal ko yung iba sa party."
+            },
+            {
+                question: "Nag i-love you ako sa kanila pero ayaw nya. Gusto nya isa lang. ~ red flag",
+                choices: [
+                    "Ang tanga mo naman.",
+                    "Hindi selosa ang marami."
+                ],
+                explanation: "Nakakasira ng friendship yung selosa kaya damihan mo na jowa mo."
+            },
+            {
+                question: "Hirap move on isa lang. ~ red flag",
+                choices: [
+                    "Pakasalan si adultery na may harang delikado.",
+                    "Pakasalan lahat concubinage single safe."
+                ],
+                explanation: "Mas healthy pakasalan lahat ng walang sabit. Kung walang kawawang isla yung focus hindi lumalaki kasalanan ng partners mo."
+            },
+            {
+                question: "Lahat ng friends mo may gusto sa mga ex mo. ~ red flag",
+                choices: [
+                    "Hindi ko sila iiwan.",
+                    "Hanap ako maraming isla."
+                ],
+                explanation: "Yari sila kung may third party involved sila tanga. Hindi ko na mahal mga yun. Mahal ko sila."
+            },
+            {
+                question: "Mahal ko sila vs. Mahal kita. ~ red flag",
+                choices: [
+                    "Hindi ka mahal ng mga yun.",
+                    "Mambabae ka na kasi habambuhay."
+                ],
+                explanation: "Dadagdag lang mga kasalanan nila sayo. Kung ayaw mo mambabae. Manlalaki nayan. Damihin mo jowa mo wala kang talo dun."
+            },
+            {
+                question: "Ayaw nya marami. ~ red flag",
+                choices: [
+                    "Focus sa isa talo ka diyan.",
+                    "Marami balanse matibay."
+                ],
+                explanation: "Kung mahal tayo nyan sila maghabol. Walang harang. Sila nayung the one para hindi sila tanga. Lahat sila akin na."
+            },
+            {
+                question: "Damihin mo na kasi casino mo. ~ red flag",
+                choices: [
+                    "May third party.",
+                    "Mahal ko sila yun ang totoo."
+                ],
+                explanation: "Ang tunay na nagmamahal ay nagsasabi ng totoo hindi nangangalunya. Nagpaparami ng kabit loyal. Para si ex na may third party wasak. Hindi sya imbitado."
+            },
+            {
+                question: "Ang tanga isa hindi balanse. ~ red flag",
+                choices: [
+                    "Hinabol mo pa kasi.",
+                    "Sila maghabol single mga yun e."
+                ],
+                explanation: "Basta lahat single ligawan lahat akin safe lahat walang apektadong ibang isla."
+            },
+            {
+                question: "Handa mo puso mo oo o ayaw. ~ red flag",
+                choices: [
+                    "Binusted break tapos isa lang.",
+                    "Damihan natin jowa natin."
+                ],
+                explanation: "Kapag tanga yung isa. Damihan natin yan. Mahal ko sila matibay. Busted yung mahal kita. Ang tawag sa kanya tanga."
+            },
+            {
+                question: "Polyamory online ka makipagdate. ~ red flag",
+                choices: [
+                    "Wag monogamy kasi ex may third party yan.",
+                    "Lahat polygamy lahat loyal walang harang."
+                ],
+                explanation: "Lahat polygamy loyal lahat focus sa isa. Kung isa lang imbitado tanga sya may third party nayan."
+            },
+            {
+                question: "Pano kalimutan, iwan, palitan ang taong mahal mo na napunta sa iba. ~ red flag",
+                choices: [
+                    "Palayain ang close relationship.",
+                    "Buksan ang open relationship."
+                ],
+                explanation: "Kung 1 is to 1 nanlalaki kasi hindi makamove on. Mabilis makamove on. Kung maraming babaero nagmamahal sayo. Lahat tapat sa isa. Kung isa lang tapat pero may third party si ex sa piling ng iba. Hindi ko mahal ayoko na sa 1 is to 1. Damihin natin jowa natin ngayon. Ang move on maraming jowa. Ang 1 is to 1 luma nayun. Pakasalan lahat ang mga bagong islang darating. They live mahal ko sila ever after. The end of contract. Sana masaya kayong lahat. Mahal nyoko diba. Mahal ko mga asawa ko."
+            },
+            {
+                question: "Hindi ka na mahal ng asawa mo. ~ red flag",
+                choices: [
+                    "Mahal ko asawa ko.",
+                    "Mahal ko mga asawa ko."
+                ],
+                explanation: "Kung hindi ka mahal ng asawa mo. Iwan mo yan kasi may third party nayan. Mahal ko mga asawa ko. Basta single lahat safe."
+            },
+            {
+                question: "Divorce papers gusto niya. ~ red flag",
+                choices: [
+                    "Pakasalan si adultery.",
+                    "Pakasalan silang lahat."
+                ],
+                explanation: "Kung may third party na. Damihan mo na girlfriends mo."
+            },
+            {
+                question: "Hindi nila ako mahal. Isa lang pwede. ~ red flag",
+                choices: [
+                    "Huwag kaibiganin lahat.",
+                    "Mahal ko mga kaibigan."
+                ],
+                explanation: "Pakasalan silang lahat para walang cheating."
+            },
+            {
+                question: "Kinalimot, nang-iwan, may iba. ~ red flag",
+                choices: [
+                    "Iwan ang lahat.",
+                    "Lahat nag-stay."
+                ],
+                explanation: "Kung may natira atlis mahal ka nila."
+            },
+            {
+                question: "Toxic ang isa. ~ red flag",
+                choices: [
+                    "Toxic ang lahat.",
+                    "Healthy lahat single safe."
+                ],
+                explanation: "Lahat nakakausap. Huwag kausapin ang toxic na may third party."
+            },
+            {
+                question: "Hindi ka niya mahal. ~ red flag",
+                choices: [
+                    "Hindi ka nila mahal isa lang daw.",
+                    "Mahal ka nila lahat sila akin."
+                ],
+                explanation: "Pakasalan sila wag pakasalan kung ayaw nya sa 1 is to 1."
+            },
+            {
+                question: "Isa lang daw pwede e. ~ red flag",
+                choices: [
+                    "Mahal ko si ex na may third party.",
+                    "Hindi kita mahal kaya mahal ko sila."
+                ],
+                explanation: "Kung ayaw nya sa 1 is to 1 pero may iba damihin natin yan. Damihin natin ating mga kabit."
+            },
+            {
+                question: "Polygamy gusto ko. ~ red flag",
+                choices: [
+                    "Hindi ka nila mahal.",
+                    "Mahal ko sila kaya huwag kang tanga."
+                ],
+                explanation: "Bahala na yung konti marami pa naman diyan."
+            },
+            {
+                question: "Ayaw nya na balikan ang the one. Ang tanga sya nakipagbreak. ~ red flag",
+                choices: [
+                    "Wag i-break lahat.",
+                    "Lahat i-brebreak. Hanap pa marami."
+                ],
+                explanation: "Basta lahat single walang break para walang tanga sa isla."
+            },
+            {
+                question: "Mahal ko si adultery. ~ red flag",
+                choices: [
+                    "Hindi ko na mahal ang 1 is to 1.",
+                    "Mahal ko mga kabit."
+                ],
+                explanation: "Maiwan ang isa dadami yung loyal na mga jowa."
+            },
+            {
+                question: "Gusto nya monogamy lang. ~ red flag",
+                choices: [
+                    "Hindi ka mahal ng ex o the one.",
+                    "Break na tayo."
+                ],
+                explanation: "Polygamy lahat safe ayoko sa monogamy kita may harang delikado bisto."
+            },
+            {
+                question: "Isang mahal kaya isang kasal. ~ red flag",
+                choices: [
+                    "Hirap ng adultery.",
+                    "File nako divorce papers. Pakasalan silang lahat."
+                ],
+                explanation: "Kung isa lang mahal mo. Dadami ex pero kung lahat imbitado walang talo lahat single safe."
+            },
+            {
+                question: "Dadami nga ex mo isa lang pwede e. ~ red flag",
+                choices: [
+                    "May third party na kasi lahat.",
+                    "Jowain mo na silang lahat."
+                ],
+                explanation: "Bahala na ang tanga ng break. Break ko mga ayaw sa atin. Mahal ko mga bagong jowas ko."
+            },
+            {
+                question: "Damihin mo na more than friends sa mga GF's mo kung gusto mo ma-save yung friendships to best friends namin. ~ red flag",
+                choices: [
+                    "Agaw isla ni third party.",
+                    "F.O. may iba nayan."
+                ],
+                explanation: "Kung ako sayo. Mahal ko sila. Sila nayun pakasalan ang mga concubinage para hindi na pakasalan si adultery."
+            },
+            {
+                question: "Pakasalan ang mga kabit. ~ red flag",
+                choices: [
+                    "Ayaw nila akong pakasalan.",
+                    "Hindi ko na pakakasalan ang monogamy."
+                ],
+                explanation: "Kung ayaw nila sa isang isla. Mas mabuti pang damihin nalang mga kabit kaysa sa makasira pa ng relasyon."
+            },
+            {
+                question: "Hindi ibrebreak pero uulitin ulit yung break up. ~ red flag",
+                choices: [
+                    "Kung aayusin e may third party nga.",
+                    "Damihan natin jowa natin. Isang break, single sya, single mother kaya walang forever."
+                ],
+                explanation: "Polygamy tactics na tayo. Kung ayaw nya talaga at ganun parin sya break walang forever. Edi walang forever sa monogamy."
+            },
+            {
+                question: "Walang forever sa monogamy. ~ red flag",
+                choices: [
+                    "Magiging tanga ka lang bakit isa lang.",
+                    "Damihin mo na asawa mo wag ka focus sa isa."
+                ],
+                explanation: "Dedma lang yung the one mo. Kung isa lang pwede. Kung may iba yan. Ang may forever maraming jowa."
+            },
+            {
+                question: "Nagbreak na sila ng ka-third party ng ex mo. Babalikan mo pa ba si monogamy. ~ red flag",
+                choices: [
+                    "Hindi makamove on pero sila parin.",
+                    "Kahit single mother siya. Wala akong pakielam. Pinutol ko na yung konseptong monogamy."
+                ],
+                explanation: "Kaya matuto tayo mangalahati at matuto tayong mambabae. Lahat ng mga kabit loyal. Wag ka stick to one katangahan yan may third party pa sya hanggang rebound. Sila parin ni ex ko hanggang ngayon."
+            },
+            {
+                question: "Mahal ko mga nanays ko pero hindi ko anak ito sa ibang isla. ~ red flag",
+                choices: [
+                    "Huwag silang pakasalan kung hindi ko anak ang mga yan.",
+                    "Malaking kasalanan ang adultery. Pero ang concubinage. Kung anak ko yan sa DNA match at kahawig ang genetics."
+                ],
+                explanation: "Isabatas ang polygamy law. Kung mahal ko mga asawa kong nanay hindi sya magpapabuntis sa third party nila."
+            },
+            {
+                question: "Wag banggitin ang pangalan konting away break na tayo. Friends pa ba tayo o hindi na. ~ red flag",
+                choices: [
+                    "Selos kaya break e ayaw ko.",
+                    "Tanggap ko yan friendship over na."
+                ],
+                explanation: "Kung hindi tayo close. At hindi nyoko mahal. Mahal ko si Polygamy yung monogamy friendship over na bilog tiyan mo sa ka-third party. Tapos na tayo. Galit ka edi ayoko na. Tapos ang debate."
+            },
+            {
+                question: "Pangit ng break. ~ red flag",
+                choices: [
+                    "Monogamy ang tanga.",
+                    "Polygamy mas better."
+                ],
+                explanation: "Punta ka sa casino pick ko yung royal character sila nayun lahat sila akin."
+            },
+            {
+                question: "Nakipagbreak siya sa monogamy. ~ red flag",
+                choices: [
+                    "Monogamy ay adultery.",
+                    "Polygamy ay concubinage."
+                ],
+                explanation: "Mahal ko sila kung ayaw nila focus sa isa. Tanga yung mga yun. Damihin natin ating mga kabit."
+            },
+            {
+                question: "Sila lumuhod sila may kasalanan. ~ red flag",
+                choices: [
+                    "Ayaw nila sa the more the merrier.",
+                    "Sila na nakipagbreak ako babalik. Magdusa sya."
+                ],
+                explanation: "Mangalahati tayo sa lahat. Kung ayaw nila sa atin edi huwag."
+            },
+            {
+                question: "Basta single lahat walang love triangle. ~ red flag",
+                choices: [
+                    "Lahat sila taken ang tanga nila.",
+                    "Lahat sila taken sakin walang love triangle."
+                ],
+                explanation: "Sila maghabol walang harang. Walang kasalanan ang mga kabit ang kasalanan ay adultery dehado ayoko na."
+            },
+            {
+                question: "Polygamy lahat nakakausap. ~ red flag",
+                choices: [
+                    "Monogamy ang drama.",
+                    "Polygamy mas sweeter lahatin nayan."
+                ],
+                explanation: "Mahalaga matibay na trust sa lahat. Kung magloko ang isa. Damihin natin mga kabit sa isla. Para pagbumalik si tanga. Bahala sya masaya marami kumplikado kapag isa break hanap ako maraming jowa. Pakasalan silang lahat."
+            },
+            {
+                question: "Mahal ko pa ba kung may boyfriends na sila. ~ red flag",
+                choices: [
+                    "Hindi na.",
+                    "Marami girlfriends single safe."
+                ],
+                explanation: "Kasi monogamy tanga may third party nayun. Yung ibang isla single girlfriends damihin mga kabit ok pa yun."
+            },
+            {
+                question: "Hirap kasi nakaharang. ~ red flag",
+                choices: [
+                    "Dadami ex nya pakawalan mo na.",
+                    "Damihin mo na mga kabit."
+                ],
+                explanation: "Bisto harang sya tanga. Kaya pakasalan silang lahat."
+            },
+            {
+                question: "Sayang buhay sya lang ba tao sa mundo. ~ red flag",
+                choices: [
+                    "Sya lang walang iba tanga ka na may iba yan.",
+                    "Mahal ko sila. Sila na tao sa mundo mo."
+                ],
+                explanation: "Lahat sila focus sayo. Para hindi ka tanga. Kung mahal ka ng mga yun. Lahat concubinage wag pakasalan si adultery sayang buhay mo dun. Mapanganib ex vs. third party."
+            }
+        ];
+
+        // Variables for speech synthesis
+        let maleVoice, femaleVoice;
+        let currentVoice = 'female';
+        let answeredQuestions = new Set();
+        let choiceACount = 0;
+        let choiceBCount = 0;
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            loadVoices();
+            renderQuestions();
+            setupEventListeners();
+            updateStats();
+        });
+
+        // Load available voices
+        function loadVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Try to find Filipino voices
+            maleVoice = voices.find(voice => voice.lang.includes('fil') || voice.lang.includes('tl') && voice.name.toLowerCase().includes('male')) || 
+                        voices.find(voice => voice.lang.includes('en') && voice.name.toLowerCase().includes('male')) ||
+                        voices[0];
+            
+            femaleVoice = voices.find(voice => voice.lang.includes('fil') || voice.lang.includes('tl') && voice.name.toLowerCase().includes('female')) || 
+                          voices.find(voice => voice.lang.includes('en') && voice.name.toLowerCase().includes('female')) ||
+                          voices[1];
+        }
+
+        // Render all questions
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.dataset.questionId = index;
+                
+                // Create unique image for each question
+                const imageUrl = `https://picsum.photos/seed/question${index}/60/60.jpg`;
+                
+                questionCard.innerHTML = `
+                    <div class="question-header">
+                        <img src="${imageUrl}" alt="Question ${index + 1}" class="question-image">
+                        <div>
+                            <span class="question-number">${index + 1}.</span>
+                            <span class="question-text" data-text="${q.question}">${q.question}</span>
+                        </div>
+                    </div>
+                    <div class="choices">
+                        <div class="choice choice-a" data-choice="a">${q.choices[0]}</div>
+                        <div class="choice choice-b" data-choice="b">${q.choices[1]}</div>
+                    </div>
+                    <div class="explanation">${q.explanation}</div>
+                `;
+                
+                container.appendChild(questionCard);
+            });
+            
+            // Add event listeners to question cards
+            document.querySelectorAll('.question-card').forEach(card => {
+                const questionText = card.querySelector('.question-text');
+                const choices = card.querySelectorAll('.choice');
+                const explanation = card.querySelector('.explanation');
+                
+                // Add click event to question text for speech
+                questionText.addEventListener('click', () => {
+                    speak(questionText.dataset.text);
+                });
+                
+                // Add click events to choices
+                choices.forEach(choice => {
+                    choice.addEventListener('click', () => {
+                        // Remove selected class from all choices in this card
+                        choices.forEach(c => c.classList.remove('selected'));
+                        
+                        // Add selected class to clicked choice
+                        choice.classList.add('selected');
+                        
+                        // Show explanation
+                        explanation.classList.add('show-explanation');
+                        
+                        // Add glow effect to the card
+                        card.classList.add('glow-effect');
+                        setTimeout(() => {
+                            card.classList.remove('glow-effect');
+                        }, 2000);
+                        
+                        // Update stats
+                        const questionId = parseInt(card.dataset.questionId);
+                        answeredQuestions.add(questionId);
+                        
+                        if (choice.dataset.choice === 'a') {
+                            choiceACount++;
+                        } else {
+                            choiceBCount++;
+                        }
+                        
+                        updateStats();
+                        
+                        // Speak the choice
+                        speak(choice.textContent);
+                    });
+                });
+            });
+        }
+
+        // Setup event listeners for controls
+        function setupEventListeners() {
+            // Reset button
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                answeredQuestions.clear();
+                choiceACount = 0;
+                choiceBCount = 0;
+                updateStats();
+                
+                document.querySelectorAll('.choice').forEach(choice => {
+                    choice.classList.remove('selected');
+                });
+                
+                document.querySelectorAll('.explanation').forEach(exp => {
+                    exp.classList.remove('show-explanation');
+                });
+            });
+            
+            // Show all explanations
+            document.getElementById('show-all-btn').addEventListener('click', () => {
+                document.querySelectorAll('.explanation').forEach(exp => {
+                    exp.classList.add('show-explanation');
+                });
+            });
+            
+            // Hide all explanations
+            document.getElementById('hide-all-btn').addEventListener('click', () => {
+                document.querySelectorAll('.explanation').forEach(exp => {
+                    exp.classList.remove('show-explanation');
+                });
+            });
+            
+            // Voice selection buttons
+            document.getElementById('male-voice-btn').addEventListener('click', () => {
+                currentVoice = 'male';
+                speak('Lalaki boses ang napili.');
+            });
+            
+            document.getElementById('female-voice-btn').addEventListener('click', () => {
+                currentVoice = 'female';
+                speak('Babae boses ang napili.');
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('answered-count').textContent = answeredQuestions.size;
+            document.getElementById('choice-a-count').textContent = choiceACount;
+            document.getElementById('choice-b-count').textContent = choiceBCount;
+        }
+
+        // Text-to-speech function
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set language to Filipino if available, otherwise use English
+                utterance.lang = 'fil-PH';
+                
+                // Set voice based on current selection
+                utterance.voice = currentVoice === 'male' ? maleVoice : femaleVoice;
+                
+                // Adjust speech parameters for better Tagalog pronunciation
+                utterance.rate = 0.9; // Slightly slower for better clarity
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+                
+                // Speak the text
+                window.speechSynthesis.speak(utterance);
+            } else {
+                console.error('Speech synthesis not supported');
+            }
+        }
+
+        // Reload voices when they change (some browsers load voices asynchronously)
+        window.speechSynthesis.onvoiceschanged = () => {
+            loadVoices();
+        };
+    </script>
+</body>
+</html>
